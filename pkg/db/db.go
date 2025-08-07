@@ -3,10 +3,8 @@ package database
 import (
 	"database/sql"
 	"fmt"
-	"log"
 
 	_ "github.com/mattn/go-sqlite3"
-	"github.com/spf13/viper"
 )
 
 // Db - the db instance
@@ -35,12 +33,12 @@ CREATE TABLE IF NOT EXISTS users (
 
 // StartDb - db initialization function
 func StartDb() {
-	viper.SetConfigFile(".env")
+	// viper.SetConfigFile(".env")
 	var err error
-	err = viper.ReadInConfig()
-	if err != nil {
-		log.Fatalf("Error while reading config file %s", err)
-	}
+	// err = viper.ReadInConfig()
+	// if err != nil {
+	// 	log.Fatalf("Error while reading config file %s", err)
+	// }
 	// dbName, _ := viper.Get("DB_NAME").(string)
 	// dbUser, _ := viper.Get("DB_USER").(string)
 	// dbHost, _ := viper.Get("DB_HOST").(string)

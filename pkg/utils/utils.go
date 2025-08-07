@@ -12,15 +12,9 @@ import (
 	"time"
 )
 
-const (
-	LayoutTemplatesFolder = "templates/layouts"
-	AdminTemplatesFolder  = "templates/admin"
-	TemplatesFolder       = "templates"
-)
-
 func FormatURL(r *http.Request) (string, error) {
 	split := strings.Split(r.URL.Path, string(os.PathSeparator))
-	fmt.Println(split)
+	fmt.Println("Splitted text", split)
 	if len(split) > 0 {
 		if split[0] == "/" {
 
