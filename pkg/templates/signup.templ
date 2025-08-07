@@ -1,0 +1,31 @@
+package templates_library
+
+templ Signup() {
+    @Layout() {
+        <h1>Create User</h1>
+        <form method="POST" novalidate class="box">
+            <fieldset>
+                <label for="name">Name</label>
+                <input id="name" type="text" name="name" autofocus placeholder="Name" />
+                <label for="surname">Surname</label>
+                <input id="surname" type="text" name="surname" placeholder="Surname" />
+                <label for="email">Email*</label>
+                <input id="email" type="email" name="email" placeholder="Email" />
+                // {{with .Errors.Email}}
+                // <div class="form-error">{{.}}</div>
+                // {{end}}
+                <label for="password">Password*</label>
+                <input id="password" type="password" name="password" placeholder="Password" />
+                // {{with .Errors.Password}}
+                // <div class="form-error">{{.}}</div>
+                // {{end}}
+                <label for="password2">Retype password*</label>
+                <input id="password2" type="password" name="password2" placeholder="Confirm Password" />
+                // {{with .Errors.Password2}}
+                // <div class="form-error">{{.}}</div>
+                // {{end}}
+                <input type="submit" class="button-primary" value="Create User" />
+            </fieldset>
+        </form>
+    }
+}

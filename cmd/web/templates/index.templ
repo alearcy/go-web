@@ -1,0 +1,13 @@
+package templates
+
+import (
+    templates_library "web/pkg/templates"
+    components_library "web/pkg/templates/components"
+)
+
+templ Index() {
+    @templates_library.Layout() {
+        <h1>Welcome to the GO templating</h1>
+        @components_library.Button("Click")
+    }
+}

@@ -1,0 +1,39 @@
+package templates_library
+
+templ Layout() {
+    <html lang="en" data-theme="aa">
+        <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <meta name="color-scheme" content="light dark">
+            <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon">
+            <link rel="stylesheet" type="text/css" href="/static/css/custom.css" />
+            <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+            <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&display=swap" rel="stylesheet">
+            <title>AA starter</title>
+        </head>
+
+        <body>
+            <header>
+                <div class="logo"><a href="/admin">AA starter</a></div>
+                <nav>
+                    <a href="/admin">admin</a>
+                    <a href="/login">signin</a>
+                    <a href="/signup">signup</a>
+                </nav>
+            </header>
+            <main class="container mx-auto p-4">
+                {children...}
+            </main>
+            <script src="/static/js/main.js"></script>
+            <footer>
+                <p>&copy; 2023 ChocoCRM. All rights reserved.</p>
+            </footer>
+        </body>
+
+    </html>
+
+}

@@ -1,0 +1,13 @@
+package templates_library
+
+import auth "web/pkg/auth"
+
+templ UsersPage(users []auth.User) {
+    @Layout() {
+        <ul>
+            for _, item := range users {
+                <li>Email: { item.Email }, Ruolo: { item.Role }</li>
+            }
+        </ul>
+    }
+}

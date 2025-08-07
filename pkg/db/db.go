@@ -29,7 +29,10 @@ CREATE TABLE IF NOT EXISTS users (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(id)
-);`
+);
+
+INSERT OR IGNORE INTO users (name, surname, email, password, role) VALUES ('admin', 'admin', 'admin', 'admin', 0);
+`
 
 // StartDb - db initialization function
 func StartDb() {

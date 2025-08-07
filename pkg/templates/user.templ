@@ -1,0 +1,9 @@
+package templates_library
+
+import auth "web/pkg/auth"
+
+templ UserPage(user auth.User) {
+    @Layout() {
+        <h1>{user.Email}</h1>
+    }
+}

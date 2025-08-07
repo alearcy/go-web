@@ -6,8 +6,6 @@ import (
 	"net/http"
 	"time"
 	database "web/pkg/db"
-	"web/pkg/forms"
-	model "web/pkg/models"
 	"web/pkg/utils"
 
 	uuid "github.com/satori/go.uuid"
@@ -31,7 +29,7 @@ func generateUUID() string {
 
 // TODO: aggiungere da file env se è dev o prod e mettere o meno https
 // GenerateSession - genmerate a new session passing the ResponseWriter, the user and the remember option
-func GenerateSession(w http.ResponseWriter, user model.User, remember string) (bool, error) {
+func GenerateSession(w http.ResponseWriter, user User, remember string) (bool, error) {
 	uuID := generateUUID()
 	c := http.Cookie{
 		Name:     "session",
@@ -105,7 +103,7 @@ func Signup(w http.ResponseWriter, r *http.Request) {
 		password := r.FormValue("password")
 		password2 := r.FormValue("password2")
 
-		sf := &forms.SignupForm{
+		sf := &SignupForm{
 			Email:     email,
 			Password:  password,
 			Password2: password2,
@@ -125,7 +123,7 @@ func Signup(w http.ResponseWriter, r *http.Request) {
 
 		//controllare se l'utente esiste prima di continuare
 		row := database.Db.QueryRow("SELECT * FROM users WHERE email = $1", email)
-		u := model.User{}
+		u := User{}
 		err := row.Scan(&u.ID)
 		if err != nil {
 			cryptedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.MinCost)
@@ -133,7 +131,7 @@ func Signup(w http.ResponseWriter, r *http.Request) {
 				http.Error(w, err.Error(), http.StatusInternalServerError)
 				return
 			}
-			u := model.User{Name: name, Surname: surname, Email: email, Password: cryptedPassword, Role: 1}
+			u := User{Name: name, Surname: surname, Email: email, Password: cryptedPassword, Role: 1}
 			_, err = database.Db.Exec("insert into users (name, surname, email, password, role) values ($1, $2, $3, $4, $5)", &u.Name, &u.Surname, &u.Email, &u.Password, &u.Role)
 			if err != nil {
 				fmt.Println(err)
@@ -167,25 +165,23 @@ func Login(w http.ResponseWriter, r *http.Request) {
 		password := r.FormValue("password")
 		remember := r.FormValue("remember")
 
-		lf := &forms.LoginForm{
+		lf := &LoginForm{
 			Email:    email,
 			Password: password,
 			Remember: remember,
 		}
 
 		if ok := lf.Validate(); !ok {
-			url, err := utils.FormatURL(r)
-			if err != nil {
-				slog.Error(err.Error())
-				return
-			}
-			utils.GenerateTemplate(w, r, nil, url)
+			// Aggiungi i messaggi di errore come flash messages
+			// Assumendo che lf.Errors contenga gli errori di validazione
+			utils.Flash(w, "Dati inseriti non validi. Controlla i campi e riprova.")
+			http.Redirect(w, r, "/login", http.StatusFound)
 			return
 		}
 
 		//controllo se l'utente esiste prima di continuare
 		row := database.Db.QueryRow("SELECT id, name, surname, email, password, role FROM users WHERE email = $1", email)
-		u := model.User{}
+		u := User{}
 		err := row.Scan(&u.ID, &u.Name, &u.Surname, &u.Email, &u.Password, &u.Role)
 		switch {
 		case err == sql.ErrNoRows:
@@ -211,13 +207,13 @@ func Login(w http.ResponseWriter, r *http.Request) {
 			http.Redirect(w, r, "/admin", http.StatusFound)
 			return
 		}
-		url, err := utils.FormatURL(r)
-		if err != nil {
-			slog.Error(err.Error())
-			return
-		}
-		utils.GenerateTemplate(w, r, nil, url)
-		return
+		// url, err := utils.FormatURL(r)
+		// if err != nil {
+		// 	slog.Error(err.Error())
+		// 	return
+		// }
+		// utils.GenerateTemplate(w, r, nil, url)
+		// return
 	}
 }
 

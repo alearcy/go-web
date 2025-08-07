@@ -1,0 +1,32 @@
+:root:has(input.theme-controller[value=aa]:checked),
+[data-theme="aa"] {
+    color-scheme: "light";
+    --color-base-100: oklch(98% 0.016 73.684);
+    --color-base-200: oklch(95% 0.038 75.164);
+    --color-base-300: oklch(90% 0.076 70.697);
+    --color-base-content: oklch(40% 0.123 38.172);
+    --color-primary: oklch(0% 0 0);
+    --color-primary-content: oklch(100% 0 0);
+    --color-secondary: oklch(86% 0.127 207.078);
+    --color-secondary-content: oklch(30% 0.056 229.695);
+    --color-accent: oklch(81% 0.111 293.571);
+    --color-accent-content: oklch(28% 0.141 291.089);
+    --color-neutral: oklch(64% 0.222 41.116);
+    --color-neutral-content: oklch(98% 0.016 73.684);
+    --color-info: oklch(70% 0.165 254.624);
+    --color-info-content: oklch(28% 0.091 267.935);
+    --color-success: oklch(76% 0.177 163.223);
+    --color-success-content: oklch(26% 0.051 172.552);
+    --color-warning: oklch(75% 0.183 55.934);
+    --color-warning-content: oklch(26% 0.079 36.259);
+    --color-error: oklch(70% 0.191 22.216);
+    --color-error-content: oklch(25% 0.092 26.042);
+    --radius-selector: 0.5rem;
+    --radius-field: 1rem;
+    --radius-box: 0rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 1;
+}
