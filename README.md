@@ -16,10 +16,7 @@ Una applicazione web Go con autenticazione e gestione utenti, usando Templ per i
 git clone <repository-url>
 cd go-web
 
-# Installa le dipendenze Go
-go mod tidy
-
-# Installa le dipendenze di sviluppo (templ e air)
+# Installa le dipendenze di sviluppo (templ e air e le dipendenze Go)
 make setup
 
 # Genera i template e builda l'applicazione
